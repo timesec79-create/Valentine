@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Valentine ❤️</title>
+
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+}
+
+/* Screens */
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.screen.active {
+  display: flex;
+}
+
+/* Glass card */
+.card {
+  background: rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(14px);
+  padding: 30px 25px;
+  border-radius: 26px;
+  width: 85%;
+  max-width: 340px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  color: white;
+}
+
+/* Text */
+h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+/* Input */
+input {
+  width: 100%;
+  padding: 14px;
+  font-size: 18px;
+  border-radius: 14px;
+  border: none;
+  outline: none;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Buttons */
+button {
+  padding: 14px 28px;
+  font-size: 18px;
+  border-radius: 18px;
+  border: none;
+  font-weight: 600;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+#startBtn {
+  background: white;
+  color: #ff4d6d;
+}
+
+#yes {
+  background: #ff2e63;
+  color: white;
+  position: absolute;
+  left: 50%;
+  top: 60%;
+  transform: translateX(-50%);
+}
+
+#no {
+  background: #555;
+  color: white;
+  position: absolute;
+  left: 50%;
+  top: 72%;
+  transform: translateX(-50%);
+}
+
+/* Success */
+#success {
+  font-size: 26px;
+}
+
+/* Hearts */
+.heart {
+  position: fixed;
+  font-size: 22px;
+  animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-250px); opacity: 0; }
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  animation: fall 2s linear forwards;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<div id="screen1" class="screen active">
+  <div class="card">
+    <h1>Enter your Valentine’s name ❤️</h1>
+    <input id="nameInput" placeholder="Her / His name">
+    <button id="startBtn">Continue</button>
+  </div>
+</div>
+
+<!-- SCREEN 2 -->
+<div id="screen2" class="screen">
+  <div class="card">
+    <h1 id="question"></h1>
+  </div>
+  <button id="yes">YES ❤️</button>
+  <button id="no">NO 💔</button>
+</div>
+
+<!-- SCREEN 3 -->
+<div id="screen3" class="screen">
+  <div class="card">
+    <div id="success">
+      I knew it 😍❤️<br><br>
+      Happy Valentine’s Day 💘
+    </div>
+  </div>
+</div>
+
+<script>
+const screen1 = document.getElementById("screen1");
+const screen2 = document.getElementById("screen2");
+const screen3 = document.getElementById("screen3");
+
+const startBtn = document.getElementById("startBtn");
+const nameInput = document.getElementById("nameInput");
+const question = document.getElementById("question");
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+/* Start */
+startBtn.onclick = () => {
+  const name = nameInput.value.trim();
+  if (!name) return alert("Please enter a name ❤️");
+
+  question.innerText = `${name}, will you be my Valentine? ❤️`;
+  screen1.classList.remove("active");
+  screen2.classList.add("active");
+};
+
+/* NO button escape */
+function moveNo() {
+  if (navigator.vibrate) navigator.vibrate(80);
+
+  const maxX = window.innerWidth - noBtn.offsetWidth;
+  const maxY = window.innerHeight - noBtn.offsetHeight;
+
+  noBtn.style.left = Math.random() * maxX + "px";
+  noBtn.style.top = Math.random() * maxY + "px";
+}
+
+noBtn.addEventListener("touchstart", e => {
+  e.preventDefault();
+  moveNo();
+});
+noBtn.addEventListener("mouseover", moveNo);
+
+/* YES button */
+yesBtn.onclick = () => {
+  screen2.classList.remove("active");
+  screen3.classList.add("active");
+  hearts();
+  confetti();
+};
+
+/* Floating hearts */
+function hearts() {
+  for (let i = 0; i < 20; i++) {
+    const h = document.createElement("div");
+    h.className = "heart";
+    h.innerText = "❤️";
+    h.style.left = Math.random() * window.innerWidth + "px";
+    h.style.bottom = "0px";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 3000);
+  }
+}
+
+/* Confetti */
+function confetti() {
+  const colors = ["#fff", "#ff2e63", "#ffd166", "#06d6a0"];
+  for (let i = 0; i < 30; i++) {
+    const c = document.createElement("div");
+    c.className = "confetti";
+    c.style.background = colors[Math.floor(Math.random()*colors.length)];
+    c.style.left = Math.random() * window.innerWidth + "px";
+    c.style.top = "-10px";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 2000);
+  }
+}
+</script>
+
+</body>
+</html>
